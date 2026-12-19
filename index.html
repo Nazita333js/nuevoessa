@@ -3,117 +3,239 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f1f6ff">
+  <meta name="theme-color" content="#09245b">
   <title>Consulta y paga tu factura ESSA | Guía independiente</title>
-
   <style>
     :root {
-      color-scheme: light;
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       color: #10264d;
-      background: #f1f6ff;
+      background: #f2f6ff;
+      color-scheme: light;
     }
 
     * { box-sizing: border-box; }
-
     body { margin: 0; }
 
-    main {
-      width: min(calc(100% - 32px), 680px);
+    .contenedor {
+      width: min(100% - 32px, 920px);
       margin-inline: auto;
-      padding-block: clamp(20px, 6vw, 80px);
     }
 
-    .tarjeta {
-      padding: clamp(20px, 6vw, 52px);
-      background: #fff;
-      border: 1px solid #cddcf3;
-      border-radius: 24px;
-      box-shadow: 0 16px 48px #163d7810;
+    .hero {
+      color: #fff;
+      background:
+        radial-gradient(ellipse at 100% 0%, #184ca7, transparent 65%),
+        #09245b;
+      border-radius: 0 0 28px 28px;
+    }
+
+    .hero > .contenedor {
+      padding-block: 24px 28px;
     }
 
     .etiqueta {
       display: inline-block;
       margin: 0;
-      padding: 6px 12px;
+      padding: 6px 10px;
+      border: 1px solid #7294ce;
       border-radius: 999px;
-      background: #eaf2ff;
-      color: #174995;
-      font-size: .875rem;
+      color: #e1ecff;
+      font-size: .75rem;
       font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
     }
 
     h1 {
-      margin: 16px 0 20px;
-      font-size: clamp(2rem, 6vw, 3.5rem);
-      line-height: 1.08;
-      letter-spacing: -.035em;
+      margin: 14px 0 18px;
+      max-width: 15ch;
+      font-size: clamp(2rem, 8vw, 4rem);
+      line-height: 1.04;
+      letter-spacing: -.045em;
       text-wrap: balance;
     }
 
-    .accion {
-      width: 100%;
-      max-width: 380px;
-    }
+    .accion { max-width: 390px; }
 
     .boton {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
       gap: 12px;
       min-height: 60px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: #0752ca;
-      color: #fff;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: #fff;
+      color: #103982;
+      box-shadow: 0 6px 20px #04133355;
       font-size: 1.125rem;
-      font-weight: 750;
-      text-align: center;
+      font-weight: 800;
       text-decoration: none;
     }
 
-    .boton:hover { background: #063f9d; }
-    .boton:active { background: #073377; }
+    .boton:hover { background: #eaf2ff; }
 
     .boton:focus-visible {
-      outline: 3px solid #10264d;
+      outline: 3px solid #b8d5ff;
       outline-offset: 4px;
     }
 
-    .destino, .aviso {
-      margin: 10px 0 0;
-      color: #344d73;
-      line-height: 1.5;
-      text-align: center;
+    .flecha {
+      display: grid;
+      flex: 0 0 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 50%;
+      background: #e6efff;
     }
 
-    .destino { font-size: .9rem; }
-    .aviso { font-size: .875rem; }
+    .destino {
+      margin: 10px 0 0;
+      color: #dce9ff;
+      font-size: .875rem;
+      line-height: 1.5;
+    }
+
+    .guia {
+      margin-block: 20px;
+      overflow: hidden;
+      border: 1px solid #d6e2f7;
+      border-radius: 22px;
+      background: #fff;
+    }
+
+    .ilustracion {
+      display: grid;
+      min-height: 160px;
+      place-items: center;
+      background-color: #e8f1ff;
+      background-image: radial-gradient(#9cb8ea 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .ilustracion svg {
+      display: block;
+      width: 130px;
+      height: auto;
+    }
+
+    .pasos { padding: 20px; }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.25rem;
+      letter-spacing: -.02em;
+    }
+
+    ol {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      align-items: start;
+      gap: 10px;
+      color: #30476b;
+      font-size: .9375rem;
+      line-height: 1.5;
+    }
+
+    .numero {
+      display: grid;
+      height: 30px;
+      place-items: center;
+      border-radius: 8px;
+      background: #eaf2ff;
+      color: #164b9b;
+      font-size: .8125rem;
+      font-weight: 800;
+    }
+
+    footer {
+      padding-block: 14px 24px;
+      padding-bottom: max(24px, env(safe-area-inset-bottom));
+      border-top: 1px solid #d6e2f7;
+      color: #405775;
+      font-size: .8125rem;
+      line-height: 1.55;
+    }
+
+    footer p { margin: 0; }
+
+    @media (min-width: 700px) {
+      .hero > .contenedor { padding-block: 48px; }
+      .guia {
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        margin-block: 28px;
+      }
+      .pasos { padding: 28px; }
+    }
   </style>
 </head>
+
 <body>
   <main>
-    <section class="tarjeta" aria-labelledby="titulo">
-      <p class="etiqueta">Guía independiente</p>
-      <h1 id="titulo">Consulta y paga tu factura ESSA</h1>
+    <section class="hero" aria-labelledby="titulo">
+      <div class="contenedor">
+        <p class="etiqueta">Guía de facturación</p>
+        <h1 id="titulo">Consulta y paga tu factura ESSA</h1>
 
-      <div class="accion">
-        <a class="boton"
-           href="https://www.essa.com.co/site/"
-           aria-describedby="destino aviso">
-          Consultar factura <span aria-hidden="true">↗</span>
-        </a>
+        <div class="accion">
+          <a class="boton"
+             href="https://www.essa.com.co/site/"
+             aria-describedby="destino">
+            CONSULTA TU FACTURA AQUI
+            <span class="flecha" aria-hidden="true">↗</span>
+          </a>
+          <p class="destino" id="destino">
+            EL BOTON TE REDIRIGE A LA PAGINA OFICIAL DE ESSA <strong></strong>
+          </p>
+        </div>
+      </div>
+    </section>
 
-        <p class="destino" id="destino">
-          Irás al sitio oficial: <strong>www.essa.com.co</strong>
-        </p>
+    <section class="contenedor guia" aria-labelledby="pasos-titulo">
+      <div class="ilustracion" aria-hidden="true">
+        <svg viewBox="0 0 160 130" fill="none">
+          <circle cx="80" cy="65" r="58" fill="#cfE1ff"/>
+          <rect x="43" y="14" width="74" height="101" rx="12"
+                fill="white" stroke="#174eaa" stroke-width="3"/>
+          <path d="M59 40h28M59 56h42M59 70h42M59 84h21"
+                stroke="#174eaa" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="112" cy="98" r="21" fill="#1253bc"
+                  stroke="white" stroke-width="4"/>
+          <path d="m104 98 5 5 10-10" stroke="white" stroke-width="3"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
 
-        <p class="aviso" id="aviso">
-          Este no es el sitio oficial de ESSA. Somos un servicio independiente.
-          La consulta y el pago se realizan en el portal oficial de ESSA.
-        </p>
+      <div class="pasos">
+        <h2 id="pasos-titulo">Cómo consultar tu factura</h2>
+        <ol>
+          <li>
+            <span class="numero" aria-hidden="true">01</span>
+            <span>Toca <strong>Consultar factura</strong> para ir al portal oficial.</span>
+          </li>
+          <li>
+            <span class="numero" aria-hidden="true">02</span>
+            <span>Busca la opción de facturación en el portal de ESSA para consultar o pagar.</span>
+          </li>
+        </ol>
       </div>
     </section>
   </main>
+
+  <footer class="contenedor">
+    <p>
+      Sitio independiente, no afiliado a ESSA. Esta página no solicita datos
+      ni recibe pagos. La consulta y el pago se realizan en el portal oficial de ESSA.
+    </p>
+  </footer>
 </body>
 </html>
