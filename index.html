@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f6ff">
+  <title>Consulta y paga tu factura ESSA | Guía independiente</title>
+
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #10264d;
+      background: #f1f6ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body { margin: 0; }
+
+    main {
+      width: min(calc(100% - 32px), 680px);
+      margin-inline: auto;
+      padding-block: clamp(20px, 6vw, 80px);
+    }
+
+    .tarjeta {
+      padding: clamp(20px, 6vw, 52px);
+      background: #fff;
+      border: 1px solid #cddcf3;
+      border-radius: 24px;
+      box-shadow: 0 16px 48px #163d7810;
+    }
+
+    .etiqueta {
+      display: inline-block;
+      margin: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #eaf2ff;
+      color: #174995;
+      font-size: .875rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 16px 0 20px;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+
+    .accion {
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .boton {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 60px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #0752ca;
+      color: #fff;
+      font-size: 1.125rem;
+      font-weight: 750;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .boton:hover { background: #063f9d; }
+    .boton:active { background: #073377; }
+
+    .boton:focus-visible {
+      outline: 3px solid #10264d;
+      outline-offset: 4px;
+    }
+
+    .destino, .aviso {
+      margin: 10px 0 0;
+      color: #344d73;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .destino { font-size: .9rem; }
+    .aviso { font-size: .875rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="tarjeta" aria-labelledby="titulo">
+      <p class="etiqueta">Guía independiente</p>
+      <h1 id="titulo">Consulta y paga tu factura ESSA</h1>
+
+      <div class="accion">
+        <a class="boton"
+           href="https://www.essa.com.co/site/"
+           aria-describedby="destino aviso">
+          Consultar factura <span aria-hidden="true">↗</span>
+        </a>
+
+        <p class="destino" id="destino">
+          Irás al sitio oficial: <strong>www.essa.com.co</strong>
+        </p>
+
+        <p class="aviso" id="aviso">
+          Este no es el sitio oficial de ESSA. Somos un servicio independiente.
+          La consulta y el pago se realizan en el portal oficial de ESSA.
+        </p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
